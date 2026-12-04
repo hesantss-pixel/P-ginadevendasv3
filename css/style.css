@@ -617,7 +617,7 @@ p {
 /* telas reais do sistema, uma por quadro */
 .filme__telas {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1600 / 916;
   background: #f3f6fa;
 }
 .filme__tela {
@@ -4952,4 +4952,132 @@ html.modal-aberto {
 }
 .legal__voltar {
   margin-left: auto;
+}
+
+
+/* =====================================================================
+   v8 (04/12/2026): TMS, preço aberto, Cliente Fundador e compromissos
+   ===================================================================== */
+.junto {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 12px 32px;
+  align-items: start;
+  margin-top: 18px;
+  padding: clamp(20px, 2.6vw, 30px);
+  border-radius: var(--raio-g);
+  border: 1px solid var(--linha-esc-2);
+}
+.junto h3 {
+  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  color: #fff;
+}
+.junto p {
+  color: var(--txt-esc-2);
+}
+.preco__valor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  font-family: var(--f-titulo);
+  font-size: clamp(2.4rem, 1.9rem + 1.8vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.preco__valor span {
+  flex-basis: 100%;
+  font-family: var(--f-texto);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #c3cee0;
+}
+.preco__valor small {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #c3cee0;
+}
+.fundador {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 20px 40px;
+  align-items: center;
+  margin-top: 16px;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--raio-g);
+  border: 2px solid var(--ouro);
+  background: linear-gradient(180deg, #fffaf0, #fff 70%);
+}
+.fundador .selo {
+  color: var(--ouro-txt);
+}
+.fundador h3 {
+  margin: 12px 0 10px;
+  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+}
+.fundador p {
+  color: var(--tinta-2);
+  max-width: 56ch;
+}
+.fundador__acao {
+  display: grid;
+  gap: 18px;
+}
+.fundador__lista,
+.compromissos ul {
+  display: grid;
+  gap: 10px;
+}
+.fundador__lista li,
+.compromissos li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--tinta-2);
+}
+.fundador__lista li::before,
+.compromissos li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.42em;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid var(--entrega);
+  border-bottom: 2px solid var(--entrega);
+  transform: rotate(-45deg);
+}
+.fundador .btn {
+  justify-self: start;
+}
+.compromissos {
+  margin-top: 16px;
+  padding: clamp(22px, 2.6vw, 32px);
+  border-radius: var(--raio-g);
+  background: #fff;
+  border: 1px solid var(--linha);
+}
+.compromissos h3 {
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+}
+.compromissos ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+}
+.compromissos b {
+  color: var(--tinta);
+}
+@media (max-width: 900px) {
+  .junto,
+  .fundador,
+  .compromissos ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fundador .btn {
+    justify-self: stretch;
+  }
 }

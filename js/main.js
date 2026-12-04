@@ -106,13 +106,15 @@ function abrirModal(qual, gatilho) {
   const m = modais[tipo];
   ultimoGatilho = gatilho || null;
   if (tipo === "agendar") {
-    m.querySelector("[name=interesse]").value = qual === "rastreamento" || qual === "preco" ? qual : "demo";
+    m.querySelector("[name=interesse]").value = ["rastreamento", "preco", "fundador"].includes(qual) ? qual : "demo";
     textoAgendar.textContent =
       qual === "rastreamento"
         ? "Conte sobre a sua frota. A conversa abre no WhatsApp para falarmos do pacote sistema + rastreador 4G, ou do rastreador que a sua frota já usa."
         : qual === "preco"
           ? "Conte o tamanho da frota. A conversa abre no WhatsApp para passarmos o valor do seu plano."
-          : textoAgendarPadrao;
+          : qual === "fundador"
+            ? "Conte sobre a sua operação. A conversa abre no WhatsApp para falarmos da vaga de Cliente Fundador: piloto de 30 dias, sem taxa de adesão."
+            : textoAgendarPadrao;
   }
   if (typeof m.showModal === "function") m.showModal();
   else m.setAttribute("open", "");
@@ -162,7 +164,9 @@ function mensagem(tipo, d) {
     d.frota ? `Temos ${d.frota} veículos.` : "",
     d.interesse === "preco"
       ? "Gostaria de saber o valor do ROTAV3 para a nossa frota."
-      : "Gostaria de agendar uma demonstração do ROTAV3 com os dados da nossa operação.",
+      : d.interesse === "fundador"
+        ? "Tenho interesse na vaga de Cliente Fundador (piloto de 30 dias)."
+        : "Gostaria de agendar uma demonstração do ROTAV3 com as notas de um dia da nossa operação.",
     d.interesse === "rastreamento" ? "Também quero saber do pacote sistema + rastreador 4G nos veículos." : "",
   ]
     .filter(Boolean)

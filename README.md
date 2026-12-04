@@ -46,7 +46,7 @@ O repositório é público. Nunca coloque senhas ou tokens nestes arquivos.
 ## Onde alterar cada coisa
 
 - **WhatsApp, envio dos formulários, endereço do motorista de exemplo, mapa de ruas:** `js/config.js`.
-  - `whatsappNumber`: `5511955914618`.
+  - `whatsappNumber`: `5511918506103`.
   - `formEndpoint`: vazio = os formulários abrem o WhatsApp com a mensagem pronta. Preenchido (webhook
     do n8n, Formspree, Make, Apps Script), os formulários pedem também e-mail e WhatsApp e enviam um
     POST comum (`application/x-www-form-urlencoded`) com `tipo` (`acesso` ou `agendar`), `nome`,
@@ -137,6 +137,51 @@ mapa) e o Safari do iPhone.
 - **v6.2 (01/11/2026):** seção "Telas reais" com capturas do sistema atual; seção "Rastreamento"
   (celular do motorista incluso + rastreador no veículo sob consulta); preço tirado da página (só
   consulta); demonstração com as notas do próprio cliente; e-mail rotav3systemy@gmail.com.
+
+## Versão 8 (04/12/2026): oferta aberta e telas gravadas do sistema
+
+Mudanças feitas a partir da pesquisa de 04/12 sobre por que as transportadoras somem depois de ver o
+sistema. O Henrique escolheu:
+- **Preço:** "a partir de R$ 197 por mês" no site, no lugar de "sob consulta". O valor exato
+  depende da frota e é passado na primeira conversa.
+- **Oferta Cliente Fundador:** 3 vagas e piloto de 30 dias sem taxa de adesão. O resultado é
+  combinado por escrito antes de começar: se não vier, o cliente não paga; se vier, a mensalidade
+  fica congelada por 12 meses.
+- **Compromissos publicados:**
+  - sem fidelidade;
+  - aviso de 90 dias e entrega dos dados se a ROTAV3 encerrar o serviço;
+  - atendimento pelo WhatsApp de segunda a sexta, em horário comercial.
+  - A entrega dos dados no cancelamento **não** foi prometida.
+
+O que mudou na página:
+- **Topo:** o botão principal virou "Ver com as notas da minha empresa", e a nota de baixo traz o
+  preço. O texto diz que o ROTAV3 funciona junto com o TMS.
+- **Como começar:** o caminho principal é mandar as notas de um dia. O acesso de demonstração de 7
+  dias ficou como segunda opção. O bloco "Junto com o TMS que você já usa" explica a troca por
+  arquivo (XML, planilha, PDF, 081 do SSW e a planilha de baixas com códigos do SSW), sem prometer
+  integração automática.
+- **Preços:** cartão com "a partir de R$ 197", Cliente Fundador e Nossos compromissos.
+  - O botão "Quero uma vaga de fundador" abre a janela com `interesse=fundador`, e a mensagem do
+    WhatsApp cita a vaga.
+- **Perguntas:** respostas novas para preço, teste e "Preciso trocar o sistema que já uso?", mais
+  a pergunta nova "Quem está por trás do ROTAV3?".
+- **WhatsApp novo:** (11) 91850-6103, trocado no `js/config.js`, no `index.html`, na
+  `privacidade.html` e nos `termos.html`.
+- **Dados estruturados:** `offers` com `lowPrice` 197 BRL.
+
+**Telas gravadas.** As imagens do topo (`filme-1`, `2`, `3` e `5`) e das abas Painel, Pedidos,
+Mapa, Roteirização, Cubagem (aba nova) e Rota ao vivo, mais a faixa do rastreamento, saem do
+vídeo que o Henrique gravou do sistema (`RotaV3_video_completo.mp4`, 2560×1196). São da conta de
+demonstração, com o mapa de ruas real.
+- **Cuidados de privacidade:**
+  - o e-mail, o avatar e o "Sair" do cabeçalho foram cobertos;
+  - o nome do CD da conta de demonstração foi tirado da legenda do mapa;
+  - a seta do mouse foi apagada copiando a mesma área de outro quadro da mesma tela.
+- **O que continua igual:** as imagens de celular (motorista, painel no celular, mapa no celular),
+  a frota e "Sua marca" seguem sendo capturas com o Firebase simulado.
+- **Formato do topo:** passou a ser 1600×916 (`aspect-ratio` no CSS); o `filme-4` foi
+  reenquadrado sem cortar os celulares.
+- **Nitidez:** os quadros de vídeo recebem um leve realce de nitidez.
 
 ## Telas reais do sistema (v7, 21/11/2026)
 

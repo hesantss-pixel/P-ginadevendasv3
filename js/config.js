@@ -2,7 +2,7 @@
 // formulários ou mudar o endereço do sistema.
 export const SITE_CONFIG = {
   // WhatsApp comercial com DDI e DDD, só dígitos. Ex.: "5511912345678".
-  whatsappNumber: "5511955914618",
+  whatsappNumber: "5511918506103",
   whatsappMessage: "Olá! Quero conhecer o ROTAV3 Systems.",
 
   // Endereço que recebe os formulários (POST com os campos). Pode ser um webhook do n8n, Formspree,
