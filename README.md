@@ -19,7 +19,7 @@ pedidos, criação de rota, link do motorista, baixas em tempo real e assistente
 | Acompanhamento | A posição do veículo pelo celular do motorista, com a permissão dele, só durante a rota (capturas reais do painel e do celular). A página não oferece equipamento nem instalação. | `index.html` |
 | IA | Conversa de exemplo com as três perguntas do sistema; respostas calculadas com os 86 pedidos fictícios do mapa. | `js/ia.js` |
 | Quem faz | Foto do Henrique, história em três parágrafos e o WhatsApp. | `index.html`, `img/henrique-fundador.webp` |
-| Funções, Como começar, Preço, Perguntas, Contato | Texto e formulários (abrem o WhatsApp com a mensagem pronta). Preço: R$ 34,90 por veículo por mês, com exemplos de 3, 5 e 10 veículos. Teste de 15 dias só no bloco de preço e nas perguntas. | `index.html`, `js/main.js` |
+| Funções, Como começar, Preço, Perguntas, Contato | Texto e formulários (abrem o WhatsApp com a mensagem pronta). Preço: R$ 45,90 por veículo por mês, com exemplos de 3, 5 e 10 veículos. Teste de 15 dias só no bloco de preço e nas perguntas. | `index.html`, `js/main.js` |
 
 Todos os dados das demonstrações são **fictícios** e a página avisa isso em cada lugar. Nada do que
 o visitante faz nas demonstrações sai do navegador dele.
@@ -187,7 +187,7 @@ demonstração, com o mapa de ruas real.
 
 Decisões do Henrique em 25 e 27/12:
 - **Só o sistema.** Saiu toda a oferta de equipamento. O acompanhamento é pelo celular do motorista.
-- **Preço:** R$ 34,90 por veículo por mês, sem fidelidade e sem valor mínimo mensal.
+- **Preço:** R$ 45,90 por veículo por mês, sem fidelidade e sem valor mínimo mensal.
 - **Teste:** 15 dias sem pagar, para 3 Clientes Fundadores. A cobrança começa depois, se o resultado
   definido com o cliente aparecer e ele quiser continuar. O preço fica congelado por 12 meses.
 
