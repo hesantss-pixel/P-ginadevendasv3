@@ -572,7 +572,7 @@ p {
 /* telas reais do sistema, uma por quadro */
 .filme__telas {
   position: relative;
-  aspect-ratio: 1600 / 916;
+  aspect-ratio: 2130 / 1190;
   background: #f3f6fa;
 }
 .filme__tela {

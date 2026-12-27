@@ -201,6 +201,19 @@ O que mais mudou:
 
 Testes: `t_hero` e `t_oferta`, no repositório do sistema (`tests/tela`), com `PAGINA_VENDAS`.
 
+## Telas nítidas (27/12/2026)
+
+As telas da v8 tinham saído da primeira metade do vídeo, que está comprimida demais. Agora:
+- **Pedidos, Frota e celular do motorista:** capturas do sistema rodando, em resolução dobrada, com o
+  Firebase simulado e os 234 pedidos de teste.
+- **Painel, Roteirização, Rotas da frota, Rota ao vivo e Cubagem:** quadros da segunda metade do vídeo
+  (depois de 2 min 45 s), que é nítida em 2560 px, com o mapa do Google. O e-mail do cabeçalho foi trocado
+  pelo de exemplo e a seta do mouse foi removida.
+- **Mapa geral:** menu, filtros e legenda capturados do sistema; o mapa ainda é o do vídeo, da parte menos
+  nítida. Trocar por uma captura de tela da página Mapa.
+
+Os scripts estão em `ferramentas/telas-sistema/v9/`.
+
 ## Telas reais do sistema (v7, 21/11/2026)
 
 As imagens de `img/telas/` são capturas do sistema ROTAV3 de verdade rodando, com dados de
