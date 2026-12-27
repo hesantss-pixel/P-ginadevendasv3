@@ -100,21 +100,20 @@ const endpoint = String(SITE_CONFIG.formEndpoint || "").trim();
 const modais = { acesso: document.getElementById("modal-acesso"), agendar: document.getElementById("modal-agendar") };
 const textoAgendar = modais.agendar.querySelector("[data-modal-texto]");
 const textoAgendarPadrao = textoAgendar.textContent;
+const tituloAgendar = modais.agendar.querySelector("[data-modal-titulo]");
+const tituloAgendarPadrao = tituloAgendar.textContent;
 let ultimoGatilho = null;
 function abrirModal(qual, gatilho) {
   const tipo = qual === "acesso" ? "acesso" : "agendar";
   const m = modais[tipo];
   ultimoGatilho = gatilho || null;
   if (tipo === "agendar") {
-    m.querySelector("[name=interesse]").value = ["rastreamento", "preco", "fundador"].includes(qual) ? qual : "demo";
-    textoAgendar.textContent =
-      qual === "rastreamento"
-        ? "Conte sobre a sua frota. A conversa abre no WhatsApp para falarmos do pacote sistema + rastreador 4G, ou do rastreador que a sua frota já usa."
-        : qual === "preco"
-          ? "Conte o tamanho da frota. A conversa abre no WhatsApp para passarmos o valor do seu plano."
-          : qual === "fundador"
-            ? "Conte sobre a sua operação. A conversa abre no WhatsApp para falarmos da vaga de Cliente Fundador: piloto de 30 dias, sem taxa de adesão."
-            : textoAgendarPadrao;
+    const teste = qual === "fundador";
+    m.querySelector("[name=interesse]").value = teste ? "fundador" : "demo";
+    tituloAgendar.textContent = teste ? "Quero os 15 dias de teste" : tituloAgendarPadrao;
+    textoAgendar.textContent = teste
+      ? "Conte sobre a sua operação. A conversa abre no WhatsApp para falarmos dos 15 dias de teste como Cliente Fundador, sem pagar nada."
+      : textoAgendarPadrao;
   }
   if (typeof m.showModal === "function") m.showModal();
   else m.setAttribute("open", "");
@@ -153,7 +152,7 @@ const regras = {
 function mensagem(tipo, d) {
   if (tipo === "acesso") {
     return [
-      "Olá! Quero ver o sistema ROTAV3 por dentro.",
+      "Olá! Quero conhecer o ROTAV3.",
       "Pode me enviar um acesso de demonstração (e-mail e senha)?",
       `Sou ${d.nome.trim()}, da ${d.empresa.trim()}.`,
       `E-mail para o acesso: ${d.email.trim()}`,
@@ -162,12 +161,9 @@ function mensagem(tipo, d) {
   return [
     `Olá! Sou ${d.nome.trim()}, da ${d.empresa.trim()}.`,
     d.frota ? `Temos ${d.frota} veículos.` : "",
-    d.interesse === "preco"
-      ? "Gostaria de saber o valor do ROTAV3 para a nossa frota."
-      : d.interesse === "fundador"
-        ? "Tenho interesse na vaga de Cliente Fundador (piloto de 30 dias)."
-        : "Gostaria de agendar uma demonstração do ROTAV3 com as notas de um dia da nossa operação.",
-    d.interesse === "rastreamento" ? "Também quero saber do pacote sistema + rastreador 4G nos veículos." : "",
+    d.interesse === "fundador"
+      ? "Quero os 15 dias de teste do ROTAV3 como Cliente Fundador."
+      : "Quero ver o ROTAV3 com as notas de um dia da nossa operação.",
   ]
     .filter(Boolean)
     .join(" ");

@@ -1,6 +1,6 @@
 # ROTAV3 Systems — página de vendas (site estático)
 
-Página de vendas do ROTAV3 em **www.rotav3.com.br**. Versão 6 (24/10/2026): refeita a partir do
+Página de vendas do ROTAV3 em **www.rotav3.com.br**. Versão atual: 9 (27/12/2026). A versão 6 (24/10/2026) foi refeita a partir do
 sistema real, para mostrar o que ele faz de verdade — importação das notas, mapa com todos os
 pedidos, criação de rota, link do motorista, baixas em tempo real e assistente de IA.
 
@@ -16,10 +16,10 @@ pedidos, criação de rota, link do motorista, baixas em tempo real e assistente
 | Criar rota | Planejador interativo no mapa de ruas (OpenFreeMap): veículo, entregas/coletas/as duas, saída, capacidade e limite de paradas; "Montar a próxima viagem" com os pedidos que sobraram. Gera a primeira rota sozinho quando aparece. | `js/planejador.js`, `js/roteiro.js` |
 | Mapa 3D | Maquete da Grande São Paulo com os limites reais dos municípios (IBGE), relevo pela quantidade de pedidos, 86 pinos com filtro (todos, entregas, coletas, com horário) e lista por cidade. | `js/mapa3d.js`, `js/dados-regiao.js` |
 | Ao vivo | A **tela do motorista real do sistema** (modo demonstração) dentro de um celular. Cada baixa marcada nele atualiza o painel do escritório ao lado (progresso, mapa, motivo, foto). | `js/aovivo.js` |
-| Rastreamento | "Também oferecemos rastreamento": pelo celular do motorista (já incluso; capturas reais da tela do motorista com a localização ligada e da rota no painel) e rastreador no veículo, fornecido e instalado pela ROTAV3, com valor sob consulta. A página **não** diz que a posição do rastreador aparece no mapa do ROTAV3: essa ligação ainda não existe no sistema. | `index.html` |
+| Acompanhamento | A posição do veículo pelo celular do motorista, com a permissão dele, só durante a rota (capturas reais do painel e do celular). A página não oferece equipamento nem instalação. | `index.html` |
 | IA | Conversa de exemplo com as três perguntas do sistema; respostas calculadas com os 86 pedidos fictícios do mapa. | `js/ia.js` |
-| Sua marca | Modelos do painel com a identidade da Via Verde Transportes e da 2SL Log (telas ilustrativas, com dados demonstrativos); tocar amplia. | `index.html`, `img/modelo-*.webp` |
-| Funções, Como começar, Preços, Perguntas, Contato | Texto e formulários (abrem o WhatsApp com a mensagem pronta). Preço: sem valor na página (01/11/2026); o valor da frota é consultado pelo WhatsApp ("Consultar o valor da minha frota"). E-mail de contato: rotav3systemy@gmail.com (contato, perguntas, rodapé, dados estruturados e política de privacidade). | `js/main.js` |
+| Quem faz | Foto do Henrique, história em três parágrafos e o WhatsApp. | `index.html`, `img/henrique-fundador.webp` |
+| Funções, Como começar, Preço, Perguntas, Contato | Texto e formulários (abrem o WhatsApp com a mensagem pronta). Preço: R$ 34,90 por veículo por mês, com exemplos de 3, 5 e 10 veículos. Teste de 15 dias só no bloco de preço e nas perguntas. | `index.html`, `js/main.js` |
 
 Todos os dados das demonstrações são **fictícios** e a página avisa isso em cada lugar. Nada do que
 o visitante faz nas demonstrações sai do navegador dele.
@@ -183,6 +183,24 @@ demonstração, com o mapa de ruas real.
   reenquadrado sem cortar os celulares.
 - **Nitidez:** os quadros de vídeo recebem um leve realce de nitidez.
 
+## Versão 9 (27/12/2026): só o sistema, preço por veículo e 15 dias de teste
+
+Decisões do Henrique em 25 e 27/12:
+- **Só o sistema.** Saiu toda a oferta de equipamento. O acompanhamento é pelo celular do motorista.
+- **Preço:** R$ 34,90 por veículo por mês, sem fidelidade e sem valor mínimo mensal.
+- **Teste:** 15 dias sem pagar, para 3 Clientes Fundadores. A cobrança começa depois, se o resultado
+  definido com o cliente aparecer e ele quiser continuar. O preço fica congelado por 12 meses.
+
+O que mais mudou:
+- Um botão principal ("Ver com as notas da minha empresa") e um secundário ("Pedir acesso de demonstração").
+- Para quem é (a partir de três veículos), a dor da rota na planilha e a seção "Quem faz".
+- Saiu a promessa de painel com a marca do cliente: o sistema não tem essa função.
+- A jornada passou de 8 h para 10 h (8 h + 2 h extras), igual ao sistema desde 02/12, no texto e no simulador.
+- A opção 081 do SSW e o PDF de ordem de coleta saíram das promessas: o 081 não foi testado com arquivo
+  real, e a ordem de coleta só é lida num modelo. A página diz que conferimos o arquivo com o cliente.
+
+Testes: `t_hero` e `t_oferta`, no repositório do sistema (`tests/tela`), com `PAGINA_VENDAS`.
+
 ## Telas reais do sistema (v7, 21/11/2026)
 
 As imagens de `img/telas/` são capturas do sistema ROTAV3 de verdade rodando, com dados de
@@ -197,5 +215,3 @@ python3 montar_imagens.py   # converte em WebP e monta os quadros do topo em img
 
 - O fundo do mapa é um desenho nosso (`mapa-fundo-claro.svg`), porque o ambiente de captura não
   acessa os blocos do mapa de ruas. A página avisa isso abaixo das telas.
-- "Vale Norte Logística", na seção Sua marca, é uma marca fictícia: o mesmo painel com outras
-  cores e outro logo.

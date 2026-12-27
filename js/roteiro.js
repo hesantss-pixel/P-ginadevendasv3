@@ -1,6 +1,6 @@
 // Roteirização SIMULADA no navegador, só para a demonstração desta página.
 // Segue as mesmas regras do sistema (capacidade do veículo, limite de paradas, janela de horário,
-// entregas antes das coletas na mesma viagem, jornada de 8 h e 15 min por parada), mas com
+// entregas antes das coletas na mesma viagem, jornada de 10 h (8 h + 2 h extras) e 15 min por parada), mas com
 // distâncias estimadas em linha reta × 1,3. No sistema, a rota é calculada pelo Google OR-Tools com
 // distâncias pelas ruas.
 
@@ -8,7 +8,7 @@ export const PARAM = {
   fator: 1.3, // linha reta → ruas (estimativa)
   kmh: 30, // velocidade média na cidade
   servico: 15, // minutos por parada (igual ao sistema)
-  jornada: 480, // 8 h
+  jornada: 600, // 10 h: 8 h + 2 h extras (igual ao sistema desde 02/12/2026)
   esperaMax: 180, // espera máxima numa parada até a janela abrir (igual ao sistema)
   custoEspera: 0.25, // km "equivalentes" por minuto parado esperando a janela (evita esperas longas)
 };

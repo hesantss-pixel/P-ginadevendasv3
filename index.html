@@ -27,7 +27,7 @@
     <title>ROTAV3 — Rotas prontas no automático para transportadoras</title>
     <meta
       name="description"
-      content="Rotas prontas no automático para transportadoras: importe as notas e o ROTAV3 monta a sequência de paradas pelo peso, pela capacidade e pelo horário de cada cliente, envia a rota ao motorista pelo WhatsApp e mostra cada entrega e coleta no mapa. Rastreamento pelo celular do motorista ou pacote sistema + rastreador 4G no veículo."
+      content="Roteirização para transportadoras a partir de três veículos: importe as notas, o ROTAV3 monta a rota pelo peso, pelo m³ e pelo horário de cada cliente e o motorista recebe no WhatsApp. R$ 34,90 por veículo por mês, sem fidelidade."
     />
     <meta name="theme-color" content="#0a1220" />
     <link rel="canonical" href="https://www.rotav3.com.br/" />
@@ -46,7 +46,7 @@
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
     <link rel="preload" href="fonts/inter-400-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/sora-600-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=9" />
     <link rel="preload" as="image" href="img/mapa-guarulhos.svg" />
     <script type="application/ld+json">
       {
@@ -56,6 +56,8 @@
             "@type": "Organization",
             "@id": "https://www.rotav3.com.br/#org",
             "name": "ROTAV3 Systems",
+            "founder": { "@type": "Person", "name": "Henrique Guimarães dos Santos" },
+            "address": { "@type": "PostalAddress", "addressLocality": "Guarulhos", "addressRegion": "SP", "addressCountry": "BR" },
             "url": "https://www.rotav3.com.br/",
             "logo": "https://www.rotav3.com.br/img/logo-rotav3.png",
             "taxID": "68.080.201/0001-80",
@@ -75,7 +77,17 @@
             "operatingSystem": "Web",
             "inLanguage": "pt-BR",
             "description": "Sistema de roteirização de entregas e coletas: importa pedidos das notas fiscais, mostra os pedidos no mapa, monta a rota respeitando peso, capacidade do veículo e janela de horário, envia a rota ao motorista pelo WhatsApp, recebe as baixas com foto e mostra a localização do veículo pelo celular do motorista.",
-            "offers": { "@type": "AggregateOffer", "lowPrice": "197", "priceCurrency": "BRL" },
+            "offers": {
+              "@type": "Offer",
+              "price": "34.90",
+              "priceCurrency": "BRL",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "34.90",
+                "priceCurrency": "BRL",
+                "unitText": "por veículo, por mês"
+              }
+            },
             "publisher": { "@id": "https://www.rotav3.com.br/#org" }
           }
         ]
@@ -141,10 +153,6 @@
         <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z" />
         <path d="M9 4v13.5M15 6.5V20" />
       </symbol>
-      <symbol id="i-robo" viewBox="0 0 24 24">
-        <rect x="4.5" y="7.5" width="15" height="11" rx="3" />
-        <path d="M12 4v3.5M9 12.5v1M15 12.5v1M9.5 16h5" />
-      </symbol>
       <symbol id="i-busca" viewBox="0 0 24 24">
         <circle cx="10.5" cy="10.5" r="6" />
         <path d="m15 15 5 5" />
@@ -186,19 +194,16 @@
           <a href="#como-funciona" data-nav>Como funciona</a>
           <a href="#criar-rota" data-nav>Criar rota</a>
           <a href="#ao-vivo" data-nav>Ao vivo</a>
-          <a href="#rastreamento" data-nav>Rastreamento</a>
+          <a href="#quem-faz" data-nav>Quem faz</a>
           <a href="#precos" data-nav>Preço</a>
           <a href="#perguntas" data-nav>Perguntas</a>
           <div class="menu__acoes">
-            <a class="btn btn--linha" href="https://wa.me/5511918506103" data-abrir="agendar">Agendar demonstração</a>
-            <a class="btn btn--ouro" href="https://wa.me/5511918506103" data-abrir="acesso">Ver o sistema</a>
+            <a class="btn btn--linha" href="https://wa.me/5511918506103" data-abrir="acesso">Pedir acesso de demonstração</a>
+            <a class="btn btn--ouro" href="https://wa.me/5511918506103" data-abrir="agendar">Ver com as minhas notas</a>
           </div>
         </nav>
         <div class="cabecalho__acoes">
-          <a class="btn btn--linha btn--p cabecalho__agendar" href="https://wa.me/5511918506103" data-abrir="agendar">Agendar demonstração</a>
-          <a class="btn btn--ouro btn--p" href="https://wa.me/5511918506103" data-abrir="acesso">
-            <svg class="ico"><use href="#i-olho" /></svg>Ver o sistema
-          </a>
+          <a class="btn btn--ouro btn--p" href="https://wa.me/5511918506103" data-abrir="agendar">Ver com as minhas notas</a>
         </div>
         <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
           <svg class="ico ico--g" data-abre><use href="#i-menu" /></svg>
@@ -220,32 +225,22 @@
           <h1 id="hero-titulo"><span class="h1-a">Rotas prontas no&nbsp;automático.</span> <span class="h1-b">Cada entrega e coleta acompanhada no&nbsp;mapa.</span></h1>
           <div class="hero__lado">
             <p class="hero__texto">
-              Importe as notas e o ROTAV3 monta sozinho a sequência de paradas pelo peso, pela
-              capacidade e pelo horário de cada cliente. O motorista recebe a rota no WhatsApp e cada
-              baixa aparece no painel na hora. Funciona junto com o TMS que você já usa.
+              Para transportadoras a partir de três veículos. Importe as notas e o ROTAV3 monta a
+              sequência de paradas pelo peso, pela cubagem (m³) e pelo horário de cada cliente. O
+              motorista recebe a rota no WhatsApp e cada baixa aparece no painel na hora.
             </p>
             <div class="hero__acoes">
               <a class="btn btn--ouro btn--g" href="https://wa.me/5511918506103" data-abrir="agendar">
                 <svg class="ico"><use href="#i-agenda" /></svg>Ver com as notas da minha empresa
               </a>
               <a class="btn btn--linha btn--g" href="https://wa.me/5511918506103" data-abrir="acesso">
-                Ver o sistema por dentro
+                Pedir acesso de demonstração
               </a>
             </div>
             <p class="hero__nota">
               Mande as notas de um dia e veja as suas rotas prontas numa chamada de 20 minutos.
-              A partir de R$ 197 por mês, sem fidelidade.
+              <a href="#precos">R$&nbsp;34,90 por veículo por mês</a>, sem fidelidade.
             </p>
-            <a class="hero__pacote" href="#rastreamento">
-              <img src="img/ic/satellite-antenna.webp" alt="" width="36" height="36" />
-              <span>
-                <b>Sistema + rastreamento conectado</b>
-                O veículo aparece no mapa do ROTAV3, junto com a rota e as baixas: pelo celular do
-                motorista, já incluso, ou por rastreador 4G que fornecemos e instalamos (em
-                implantação).
-                <span class="hero__pacote-ver">Ver como funciona →</span>
-              </span>
-            </a>
           </div>
         </div>
 
@@ -295,13 +290,18 @@
         </div>
 
         <div class="cont fatos">
+          <p class="dor">
+            Quando a rota sai da planilha e da cabeça de uma pessoa só, a manhã começa separando nota
+            por região, somando peso e lembrando o horário de cada cliente. Se essa pessoa falta, o
+            caminhão sai tarde. Se um horário passa batido, a carga volta.
+          </p>
           <ul class="fatos__lista">
             <li><img src="img/ic/inbox-tray.webp" alt="" width="40" height="40" loading="lazy" /><span><b>XML, Excel, CSV e PDF</b>notas entram de uma vez</span></li>
             <li><img src="img/ic/package.webp" alt="" width="40" height="40" loading="lazy" /><span><b>Entregas e coletas</b>na mesma viagem</span></li>
             <li><img src="img/ic/alarm-clock.webp" alt="" width="40" height="40" loading="lazy" /><span><b>Janela de horário</b>de cada cliente</span></li>
             <li><img src="img/ic/mobile-phone.webp" alt="" width="40" height="40" loading="lazy" /><span><b>Sem aplicativo</b>o motorista abre pelo link</span></li>
             <li><img src="img/ic/camera-with-flash.webp" alt="" width="40" height="40" loading="lazy" /><span><b>Baixa com foto</b>do canhoto, na hora</span></li>
-            <li><img src="img/ic/robot.webp" alt="" width="40" height="40" loading="lazy" /><span><b>Assistente de IA</b>que lê a operação do dia</span></li>
+            <li><img src="img/ic/balance-scale.webp" alt="" width="40" height="40" loading="lazy" /><span><b>Peso e m³</b>conferidos por veículo</span></li>
           </ul>
         </div>
       </section>
@@ -348,8 +348,8 @@
               </button>
               <figcaption>
                 <b>As notas entram de uma vez.</b>
-                XML das NF-e, Excel, CSV ou o PDF do DANFE e da Ordem de Coleta, vários arquivos
-                juntos. Os pedidos aparecem por cidade, separados em entregas e coletas.
+                XML das NF-e, Excel, CSV ou o PDF do DANFE, vários arquivos juntos. Os pedidos
+                aparecem por cidade, separados em entregas e coletas.
               </figcaption>
             </figure>
             <figure class="tela" id="tela-mapa" role="tabpanel" aria-labelledby="aba-mapa">
@@ -460,9 +460,9 @@
               <div class="parada-dia__texto">
                 <h3>Importe as notas do dia.</h3>
                 <p>
-                  Arraste os XML das NF-e, uma planilha Excel, um CSV ou o PDF do DANFE e da Ordem de
-                  Coleta de Cargas. O ROTAV3 lê destinatário, endereço, peso e volumes, separa entregas
-                  de coletas e localiza os endereços pelo CEP. Nota repetida não vira duas, e a que já
+                  Arraste os XML das NF-e, uma planilha Excel, um CSV ou o PDF do DANFE. O ROTAV3 lê
+                  destinatário, endereço, peso e volumes, separa entregas de coletas e localiza os
+                  endereços no mapa. Nota repetida não vira duas, e a que já
                   está em rota não é alterada.
                 </p>
               </div>
@@ -504,7 +504,8 @@
                 <p>
                   Escolha o veículo, a capacidade, a hora de saída e o que entra na viagem. O sistema
                   escolhe os pedidos que cabem e a ordem das paradas, com as entregas antes das
-                  coletas e o horário de cada cliente respeitado.
+                  coletas e o horário de cada cliente respeitado. O custo estimado considera o gasto de
+                  combustível por veículo, com o consumo e o preço que você informa.
                 </p>
               </div>
               <div class="parada-dia__tela">
@@ -566,8 +567,8 @@
               <div class="parada-dia__texto">
                 <h3>Feche o dia e prepare o próximo.</h3>
                 <p>
-                  As rotas ficam salvas com as baixas e as fotos. Pergunte à IA quais pedidos podem
-                  atrasar e importe as notas do dia seguinte.
+                  As rotas ficam salvas com as baixas e as fotos. Pergunte ao assistente quais pedidos
+                  podem atrasar e importe as notas do dia seguinte.
                 </p>
               </div>
               <div class="parada-dia__tela">
@@ -576,7 +577,7 @@
                     <li><b>VUC · Carlos (exemplo)</b><span>6 paradas · 5 entregues · 1 não realizada</span></li>
                     <li><b>Fiorino · Ana (exemplo)</b><span>8 paradas · todas entregues</span></li>
                   </ul>
-                  <div class="mini__ia"><span class="mini__iaic">✨</span><span>Quais pedidos podem atrasar?</span></div>
+                  <div class="mini__ia"><span>Quais pedidos podem atrasar?</span></div>
                 </div>
               </div>
             </li>
@@ -617,7 +618,7 @@
                 <input type="range" name="max" min="1" max="20" value="8" />
               </label>
               <button class="btn btn--ouro btn--g plan__gerar" type="submit"><svg class="ico"><use href="#i-rota" /></svg>Gerar rota</button>
-              <p class="plan__regra">Entregas antes das coletas · 15 min por parada · jornada de até 8 h</p>
+              <p class="plan__regra">Entregas antes das coletas, 15 min por parada e jornada de até 10 h (8 h + 2 h extras).</p>
             </form>
             <div class="plan__mapa">
               <div class="plan__leaflet" id="plan-mapa" role="region" aria-label="Mapa com os pedidos de exemplo e a rota gerada"></div>
@@ -732,24 +733,23 @@
           <ul class="vivo__fatos">
             <li><img src="img/ic/link.webp" alt="" width="44" height="44" loading="lazy" /><div><b>Sem aplicativo para instalar</b><span>O link abre no navegador de qualquer celular. Vale por 7 dias e o escritório pode encerrar antes.</span></div></li>
             <li><img src="img/ic/camera-with-flash.webp" alt="" width="44" height="44" loading="lazy" /><div><b>Baixa com comprovante</b><span>Nome de quem recebeu, foto do canhoto e, quando não deu certo, o motivo.</span></div></li>
-            <li><img src="img/ic/satellite-antenna.webp" alt="" width="44" height="44" loading="lazy" /><div><b>Rastreamento</b><span>Pelo celular do motorista, já incluso, ou com rastreador 4G que fornecemos e instalamos. <a href="#rastreamento">Ver como funciona</a></span></div></li>
+            <li><img src="img/ic/round-pushpin.webp" alt="" width="44" height="44" loading="lazy" /><div><b>Acompanhamento no mapa</b><span>Pelo celular do motorista, com a permissão dele. <a href="#acompanhamento">Ver como funciona</a></span></div></li>
           </ul>
         </div>
       </section>
 
-      <!-- ================= RASTREAMENTO ================= -->
-      <section class="secao secao--suave rastreio" id="rastreamento" aria-labelledby="rastreio-titulo">
+      <!-- ================= ACOMPANHAMENTO PELO CELULAR ================= -->
+      <section class="secao secao--suave acomp" id="acompanhamento" aria-labelledby="acomp-titulo">
         <div class="cont">
           <header class="cab cab--larga">
-            <h2 id="rastreio-titulo">O rastreamento ligado ao mapa da sua operação.</h2>
+            <h2 id="acomp-titulo">Acompanhe a rota pelo celular do motorista.</h2>
             <p class="cab__texto">
-              A posição do veículo aparece no mesmo mapa da rota, junto com as paradas, as baixas e
-              os horários. Vem do celular do motorista, que já faz parte do sistema, ou de um
-              rastreador 4G que fornecemos e instalamos, para frotas que ainda não têm rastreamento.
+              A posição do veículo aparece no mesmo mapa da rota, junto com as paradas, as baixas e os
+              horários. Sem equipamento no caminhão e sem custo a mais.
             </p>
           </header>
-          <figure class="rastreio__faixa rastreio__faixa--topo">
-            <button class="rastreio__painel" type="button" data-ampliar="img/telas/rota.webp" aria-label="Ampliar a rota no painel com a localização do veículo">
+          <figure class="acomp__faixa acomp__faixa--topo">
+            <button class="acomp__painel" type="button" data-ampliar="img/telas/rota.webp" aria-label="Ampliar a rota no painel com a localização do veículo">
               <picture>
                 <source media="(max-width: 700px)" srcset="img/telas/rota-localizacao-cel.webp" width="800" height="560" />
                 <img src="img/telas/rota-localizacao.webp" width="1280" height="568" loading="lazy" decoding="async" alt="Rota no painel do escritório: Fiorino em rota, localização ao vivo agora e o veículo no mapa da rota" />
@@ -757,40 +757,19 @@
             </button>
             <figcaption>No painel do escritório: a rota, a localização ao vivo e o veículo no mapa.</figcaption>
           </figure>
-          <div class="rastreio__grade">
-            <article class="rastreio__card rastreio__card--cel">
-              <div class="rastreio__txt">
-                <span class="selo selo--ok">Incluso no sistema</span>
-                <h3>Pelo celular do motorista</h3>
-                <ul class="rastreio__lista">
-                  <li>O motorista liga a localização no link da rota com um toque, com a permissão dele.</li>
-                  <li>A posição vai para o painel a cada 45 segundos, ou antes se o veículo andar 150 metros.</li>
-                  <li>No painel, o veículo aparece no mapa da rota, com o tempo desde a última posição.</li>
-                  <li>Funciona com a página da rota aberta e desliga sozinha quando a rota termina.</li>
-                </ul>
-              </div>
-              <button class="rastreio__cel" type="button" data-ampliar="img/telas/motorista-localizacao.webp" aria-label="Ampliar o celular do motorista com a localização ligada">
-                <span class="cel"><span class="cel__tela"><img src="img/telas/motorista-localizacao.webp" width="660" height="1428" loading="lazy" decoding="async" alt="Celular do motorista com a localização ao vivo ligada e a hora do último envio" /></span></span>
-              </button>
-            </article>
-            <article class="rastreio__card rastreio__card--rastreador">
-              <img class="rastreio__ic" src="img/ic/satellite-antenna.webp" alt="" width="64" height="64" loading="lazy" />
-              <span class="selo">Pacote sistema + rastreador</span>
-              <h3>Sua frota ainda não tem rastreador?</h3>
-              <p>
-                Oferecemos o ROTAV3 junto com um rastreador 4G em cada veículo, para acompanhar a frota
-                mesmo com o celular do motorista desligado.
-              </p>
-              <ul class="rastreio__lista">
-                <li>Rastreador 4G homologado pela Anatel</li>
-                <li>Chip de dados fornecido por nós</li>
-                <li>Instalação no veículo</li>
-                <li>Valor, condições e data da instalação combinados na demonstração</li>
+          <div class="acomp__cel-bloco">
+            <div class="acomp__txt">
+              <h3>Só com a permissão dele, e só durante a rota</h3>
+              <ul class="acomp__lista">
+                <li>O motorista liga a localização no link da rota, com um toque.</li>
+                <li>A posição vai para o painel a cada 45 segundos, ou antes se o veículo andar 150 metros.</li>
+                <li>No painel, o veículo aparece no mapa da rota, com o tempo desde a última posição.</li>
+                <li>Funciona com a página da rota aberta no celular e desliga sozinha quando a rota termina.</li>
               </ul>
-              <p class="rastreio__nota">A posição do rastreador no mapa do ROTAV3 está em implantação, e a data da instalação é combinada com você.</p>
-              <p class="rastreio__ja">Já tem rastreador? Verificamos se dá para aproveitar o que a sua frota já usa.</p>
-              <a class="btn btn--ouro btn--g" href="https://wa.me/5511918506103" data-abrir="rastreamento"><svg class="ico"><use href="#i-sinal" /></svg>Quero sistema + rastreador</a>
-            </article>
+            </div>
+            <button class="acomp__cel" type="button" data-ampliar="img/telas/motorista-localizacao.webp" aria-label="Ampliar o celular do motorista com a localização ligada">
+              <span class="cel"><span class="cel__tela"><img src="img/telas/motorista-localizacao.webp" width="660" height="1428" loading="lazy" decoding="async" alt="Celular do motorista com a localização ao vivo ligada e a hora do último envio" /></span></span>
+            </button>
           </div>
           <p class="nota-demo">Telas reais do sistema, com uma rota da conta de demonstração.</p>
         </div>
@@ -802,8 +781,8 @@
           <div class="ia__texto">
             <h2 id="ia-titulo">Pergunte sobre a operação de hoje.</h2>
             <p class="cab__texto">
-              O assistente de IA do ROTAV3 lê os pedidos pendentes e as rotas geradas e responde em
-              português, com os números do dia. Ele sugere; quem decide é a sua equipe.
+              O assistente de IA lê os pedidos pendentes e as rotas geradas e responde em português,
+              com os números do dia. Ele sugere; quem decide é a sua equipe.
             </p>
             <h3 class="ia__subt">O que ele usa para responder</h3>
             <ul class="ia__usa">
@@ -812,12 +791,12 @@
               <li>A capacidade dos veículos que você usa</li>
             </ul>
             <p class="ia__regra">
-              <svg class="ico"><use href="#i-escudo" /></svg>É instruído a usar só os dados do sistema e a
-              dizer o que falta quando a informação não está lá.
+              É instruído a usar só os dados do sistema e a dizer o que falta quando a informação não
+              está lá.
             </p>
           </div>
           <div class="chat" data-chat>
-            <div class="chat__cab"><span class="chat__av">✨</span><div><b>IA Assistente</b><small>Converse com a IA sobre a operação de hoje</small></div></div>
+            <div class="chat__cab"><div><b>Assistente</b><small>Perguntas sobre a operação de hoje</small></div></div>
             <div class="chat__msgs" data-chat-msgs aria-live="polite"></div>
             <div class="chat__sugs" role="group" aria-label="Perguntas de exemplo">
               <button type="button" data-pergunta="divisao">Qual a melhor divisão das rotas hoje?</button>
@@ -829,35 +808,27 @@
         </div>
       </section>
 
-      <!-- ================= SUA MARCA ================= -->
-      <section class="secao secao--escura marca" id="sua-marca" aria-labelledby="marca-titulo">
-        <div class="cont">
-          <header class="cab cab--larga">
-            <h2 id="marca-titulo">O painel com a cara da sua empresa.</h2>
-            <p class="cab__texto">
-              Na implantação, ajustamos cores e logo do sistema para a identidade da sua empresa, e
-              partes do fluxo podem ser adaptadas à sua operação.
+      <!-- ================= QUEM FAZ ================= -->
+      <section class="secao secao--escura quem" id="quem-faz" aria-labelledby="quem-titulo">
+        <div class="cont quem__grade">
+          <img class="quem__foto" src="img/henrique-fundador.webp" width="960" height="1080" loading="lazy" decoding="async" alt="Henrique, fundador da ROTAV3, sentado à mesa com o notebook" />
+          <div class="quem__txt">
+            <h2 id="quem-titulo">Quem faz o ROTAV3 veio do armazém.</h2>
+            <p>
+              Sou o Henrique, de Guarulhos/SP. Tenho cerca de 6 anos de armazém e logística.
             </p>
-          </header>
-          <ul class="modelos">
-            <li class="modelo">
-              <button class="modelo__abrir" type="button" data-ampliar="img/telas/marca-padrao.webp" aria-label="Ampliar o painel nas cores da ROTAV3">
-                <img src="img/telas/marca-padrao.webp" width="1600" height="1000" loading="lazy" decoding="async"
-                  alt="Painel do ROTAV3 nas cores padrão, azul-marinho e dourado: pedidos, rotas, quilômetros, pedidos por região e mapa de distribuição" />
-                <span class="modelo__lupa" aria-hidden="true"><svg class="ico"><use href="#i-busca" /></svg>Ampliar</span>
-              </button>
-              <p class="modelo__nome">Padrão ROTAV3</p>
-            </li>
-            <li class="modelo">
-              <button class="modelo__abrir" type="button" data-ampliar="img/telas/marca-exemplo.webp" aria-label="Ampliar o painel com outras cores e outro logo">
-                <img src="img/telas/marca-exemplo.webp" width="1600" height="1000" loading="lazy" decoding="async"
-                  alt="O mesmo painel com cores verde-azuladas e o logo de uma transportadora fictícia" />
-                <span class="modelo__lupa" aria-hidden="true"><svg class="ico"><use href="#i-busca" /></svg>Ampliar</span>
-              </button>
-              <p class="modelo__nome">Com a marca da transportadora</p>
-            </li>
-          </ul>
-          <p class="nota-demo">O mesmo sistema, com outras cores e outro logo. "Vale Norte Logística" é uma marca fictícia, só para o exemplo.</p>
+            <p>
+              Na transportadora onde trabalhei, montar as rotas do dia levava 7 horas. Fiz um sistema, e o mesmo
+              trabalho passou a levar alguns minutos. Esse sistema virou o ROTAV3.
+            </p>
+            <p>
+              A ROTAV3 é uma empresa pequena e está escolhendo os primeiros clientes. Quem implanta,
+              treina a sua equipe e responde no WhatsApp sou eu.
+            </p>
+            <p class="quem__contato">
+              <a href="https://wa.me/5511918506103" data-whatsapp>WhatsApp <span data-whatsapp-rotulo>(11) 91850-6103</span></a>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -866,16 +837,16 @@
         <div class="cont">
           <header class="cab cab--larga">
             <h2 id="func-titulo">Tudo o que já vem no sistema.</h2>
-            <p class="cab__texto">Sem módulos extras: cada plano tem as funções abaixo.</p>
+            <p class="cab__texto">Sem módulos extras: o preço por veículo inclui todas as funções abaixo.</p>
           </header>
           <div class="funcoes__grade">
             <div class="funcoes__grupo">
               <h3>Antes de sair</h3>
               <ul>
-                <li><img src="img/ic/inbox-tray.webp" alt="" width="48" height="48" loading="lazy" /><div><b>Importação de notas</b><span>XML da NF-e, Excel, CSV e PDF (DANFE e Ordem de Coleta de Cargas), vários arquivos de uma vez. Nota repetida não duplica.</span></div></li>
+                <li><img src="img/ic/inbox-tray.webp" alt="" width="48" height="48" loading="lazy" /><div><b>Importação de notas</b><span>XML da NF-e, Excel, CSV e PDF do DANFE, vários arquivos de uma vez. Nota repetida não duplica.</span></div></li>
                 <li><img src="img/ic/factory.webp" alt="" width="48" height="48" loading="lazy" /><div><b>Entregas e coletas</b><span>Cada nota entra como entrega ou coleta; na viagem mista, as entregas vêm primeiro.</span></div></li>
                 <li><img src="img/ic/world-map.webp" alt="" width="48" height="48" loading="lazy" /><div><b>Mapa que aprende o endereço</b><span>Pedidos pendentes e veículos em rota no mesmo mapa. O ponto que você corrige fica guardado, e as baixas do motorista ensinam o local exato de cada cliente.</span></div></li>
-                <li><img src="img/ic/balance-scale.webp" alt="" width="48" height="48" loading="lazy" /><div><b>Frota cadastrada</b><span>Cada veículo com modelo, placa, capacidade e motorista, do Fiorino à carreta. A rota respeita o peso, o limite de paradas e a jornada de 8 horas.</span></div></li>
+                <li><img src="img/ic/balance-scale.webp" alt="" width="48" height="48" loading="lazy" /><div><b>Frota cadastrada</b><span>Cada veículo com modelo, placa, capacidade e motorista, do Fiorino à carreta. A rota respeita o peso, o m³, o limite de paradas e a jornada de até 10 horas (8 + 2 extras).</span></div></li>
                 <li><img src="img/ic/alarm-clock.webp" alt="" width="48" height="48" loading="lazy" /><div><b>Agendamentos e janela de horário</b><span>Pedidos agendados entram no dia certo, com o horário do cliente respeitado.</span></div></li>
               </ul>
             </div>
@@ -893,7 +864,6 @@
               <ul>
                 <li><img src="img/ic/bar-chart.webp" alt="" width="48" height="48" loading="lazy" /><div><b>Painel e alertas</b><span>Pedidos por região, agendados do dia e o que precisa de atenção.</span></div></li>
                 <li><img src="img/ic/clipboard.webp" alt="" width="48" height="48" loading="lazy" /><div><b>Rotas salvas</b><span>Histórico com as baixas, as fotos e o andamento de cada viagem.</span></div></li>
-                <li><img src="img/ic/robot.webp" alt="" width="48" height="48" loading="lazy" /><div><b>IA Assistente</b><span>Perguntas sobre divisão de rotas, atrasos e clientes isolados.</span></div></li>
                 <li><img src="img/ic/locked-with-key.webp" alt="" width="48" height="48" loading="lazy" /><div><b>Acesso por usuário</b><span>Cada pessoa entra com e-mail e senha e só depois de liberada.</span></div></li>
                 <li><img src="img/ic/globe-with-meridians.webp" alt="" width="48" height="48" loading="lazy" /><div><b>No navegador</b><span>Computador, tablet ou celular, sem instalar nada.</span></div></li>
               </ul>
@@ -908,8 +878,8 @@
           <header class="cab cab--larga">
             <h2 id="comecar-titulo">Veja o ROTAV3 com as notas da sua empresa.</h2>
             <p class="cab__texto">
-              O jeito mais rápido de saber se serve para você é ver o seu próprio dia. Feito para
-              transportadoras, distribuidoras e atacados que entregam e coletam todos os dias.
+              O jeito mais rápido de saber se serve para você é ver o seu próprio dia. Para
+              transportadoras a partir de três veículos, que entregam e coletam todos os dias.
             </p>
           </header>
           <div class="comecar__grade">
@@ -917,7 +887,7 @@
               <img src="img/ic/spiral-calendar.webp" alt="" width="64" height="64" loading="lazy" />
               <h3>Mande as notas de um dia</h3>
               <p>
-                Envie as notas de um dia que já passou: XML, planilha, PDF ou a 081 do SSW. Montamos as
+                Envie as notas de um dia que já passou: XML, planilha, CSV ou PDF do DANFE. Montamos as
                 rotas desse dia no ROTAV3 e mostramos numa chamada de 20 minutos, com você e com quem
                 monta as rotas aí.
               </p>
@@ -926,7 +896,7 @@
                 <li><svg class="ico"><use href="#i-ok" /></svg>Nós cadastramos os veículos para o teste</li>
                 <li><svg class="ico"><use href="#i-ok" /></svg>Sem custo e sem compromisso</li>
               </ul>
-              <a class="btn btn--ouro btn--g" href="https://wa.me/5511918506103" data-abrir="agendar"><svg class="ico"><use href="#i-agenda" /></svg>Combinar pelo WhatsApp</a>
+              <a class="btn btn--ouro btn--g" href="https://wa.me/5511918506103" data-abrir="agendar"><svg class="ico"><use href="#i-agenda" /></svg>Ver com as notas da minha empresa</a>
             </article>
             <article class="caminho">
               <img src="img/ic/key.webp" alt="" width="64" height="64" loading="lazy" onerror="this.remove()" />
@@ -946,16 +916,17 @@
           <div class="junto">
             <h3>Junto com o TMS que você já usa.</h3>
             <p>
-              O ROTAV3 não substitui o seu TMS: CT-e, MDF-e e faturamento continuam nele. As notas
-              entram por XML, planilha, PDF ou pela opção 081 do SSW, e as baixas do motorista voltam
-              numa planilha com os códigos de ocorrência do SSW, para lançar no sistema. A troca é por
-              arquivo, sem integração automática.
+              O ROTAV3 não substitui o seu TMS: <span class="nq">CT-e</span>, <span class="nq">MDF-e</span> e faturamento continuam nele. As notas
+              entram por XML, PDF do DANFE ou pela planilha que o seu TMS exporta, e na primeira vez
+              conferimos as colunas com você. As baixas do motorista saem numa planilha com o código de
+              ocorrência que a sua empresa usa, para lançar no TMS. A troca é por arquivo, sem
+              integração automática.
             </p>
           </div>
           <ol class="implanta">
             <li><b>Cadastro</b><span>Nós cadastramos o CD, os veículos e os motoristas.</span></li>
-            <li><b>Sua marca</b><span>Cores e logo da empresa no painel.</span></li>
-            <li><b>Treinamento</b><span>Online, com as notas da sua operação.</span></li>
+            <li><b>Suas notas</b><span>Importamos juntos as notas de um dia.</span></li>
+            <li><b>Treinamento</b><span>Online, com quem monta as rotas aí.</span></li>
             <li><b>Suporte</b><span>Pelo WhatsApp, de segunda a sexta, em horário comercial.</span></li>
           </ol>
         </div>
@@ -965,48 +936,53 @@
       <section class="secao secao--clara precos" id="precos" aria-labelledby="precos-titulo">
         <div class="cont">
           <header class="cab cab--larga">
-            <h2 id="precos-titulo">A partir de R$&nbsp;197 por mês.</h2>
+            <h2 id="precos-titulo">R$&nbsp;34,90 por veículo, por mês.</h2>
             <p class="cab__texto">
-              Sem cobrança por entrega e sem fidelidade. O valor exato depende de quantos veículos rodam
-              na operação, e você recebe logo na primeira conversa.
+              Para transportadoras a partir de três veículos. Sem fidelidade, sem taxa de adesão e sem
+              cobrança por entrega.
             </p>
           </header>
           <div class="preco">
             <article class="preco__card">
-              <p class="preco__rotulo">Plano mensal</p>
-              <p class="preco__valor"><span>a partir de</span>R$&nbsp;197<small>/mês</small></p>
-              <p class="preco__texto">Todas as funções, implantação feita por nós e suporte direto com quem desenvolve o sistema.</p>
-              <a class="btn btn--ouro btn--g" href="https://wa.me/5511918506103" data-abrir="preco"><svg class="ico"><use href="#i-chat" /></svg>Saber o valor da minha frota</a>
+              <h3 class="preco__rotulo">Quanto fica na sua frota</h3>
+              <table class="preco__tabela">
+                <thead><tr><th scope="col">Veículos</th><th scope="col">Por mês</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">3 veículos</th><td>R$&nbsp;104,70</td></tr>
+                  <tr><th scope="row">5 veículos</th><td>R$&nbsp;174,50</td></tr>
+                  <tr><th scope="row">10 veículos</th><td>R$&nbsp;349,00</td></tr>
+                </tbody>
+              </table>
+              <p class="preco__texto">A conta é só esta: R$&nbsp;34,90 vezes o número de veículos que rodam com o ROTAV3.</p>
             </article>
             <div class="preco__inclui">
-              <h3>Em todos os planos</h3>
+              <h3>O que está incluído</h3>
               <ul>
                 <li>Todas as funções do sistema, sem módulos extras</li>
-                <li>Rastreamento pelo celular do motorista</li>
+                <li>Acompanhamento pelo celular do motorista, com a permissão dele</li>
                 <li>Implantação feita por nós e treinamento da equipe</li>
-                <li>Painel com as cores e o logo da sua empresa</li>
                 <li>Suporte pelo WhatsApp, direto com quem desenvolve o sistema</li>
                 <li>Mensal, sem fidelidade e sem multa</li>
               </ul>
             </div>
           </div>
-          <article class="fundador">
+          <article class="fundador" id="teste">
             <div class="fundador__txt">
-              <span class="selo">Cliente Fundador · 3 vagas</span>
-              <h3>Comece com um piloto de 30 dias, sem risco.</h3>
+              <span class="selo">Cliente Fundador: 3 vagas</span>
+              <h3>15 dias de teste na sua operação, sem pagar nada.</h3>
               <p>
-                Para as três primeiras transportadoras. Antes de começar, combinamos por escrito o
-                resultado que o piloto precisa mostrar, com números da sua operação: o tempo para
-                montar as rotas do dia ou quantos veículos saem, por exemplo.
+                Antes de começar, definimos com você o que o teste precisa mostrar, com números da sua
+                operação: o tempo para montar as rotas do dia, por exemplo. A cobrança só começa depois
+                dos 15 dias, se esse resultado aparecer e você quiser continuar.
               </p>
             </div>
             <div class="fundador__acao">
               <ul class="fundador__lista">
-                <li>Sem taxa de adesão</li>
-                <li>Se o resultado combinado não vier, você não paga nada</li>
-                <li>Se vier, a mensalidade fica congelada por 12 meses</li>
+                <li>Nós cadastramos o CD, os veículos e os motoristas</li>
+                <li>Sua equipe usa com as notas de verdade, com a gente do lado</li>
+                <li>Quem continua fica com o preço congelado por 12 meses</li>
               </ul>
-              <a class="btn btn--ouro btn--g" href="https://wa.me/5511918506103" data-abrir="fundador"><svg class="ico"><use href="#i-chat" /></svg>Quero uma vaga de fundador</a>
+              <a class="btn btn--ouro btn--g" href="https://wa.me/5511918506103" data-abrir="fundador"><svg class="ico"><use href="#i-chat" /></svg>Quero os 15 dias de teste</a>
             </div>
           </article>
           <div class="compromissos">
@@ -1017,14 +993,6 @@
               <li><b>Atendimento direto.</b> Pelo WhatsApp, de segunda a sexta, em horário comercial, com quem desenvolve o sistema.</li>
               <li><b>Empresa registrada.</b> CNPJ 68.080.201/0001-80.</li>
             </ul>
-          </div>
-          <div class="precos__rodape">
-            <p>
-              <b>Pacote sistema + rastreador 4G:</b> para frotas sem rastreamento, fornecemos e
-              instalamos o rastreador. O valor do equipamento, a instalação e o prazo mínimo de contrato
-              (por causa do equipamento) são combinados na demonstração.
-              <a href="#rastreamento">Ver o rastreamento</a>
-            </p>
           </div>
         </div>
       </section>
@@ -1051,9 +1019,10 @@
               <summary>Preciso cadastrar os pedidos um por um?<svg class="ico"><use href="#i-mais" /></svg></summary>
               <p>
                 Não. Importe o XML das NF-e (vários arquivos de uma vez), uma planilha Excel, um CSV ou
-                o PDF do DANFE e da Ordem de Coleta de Cargas: o sistema lê nome, endereço, CEP,
-                cidade, volumes e peso. Se a mesma nota vier de novo, ela é atualizada, sem duplicar,
-                e as que já estão em rota não são alteradas.
+                o PDF do DANFE: o sistema lê nome, endereço, CEP, cidade, volumes e peso. Se a mesma
+                nota vier de novo, ela é atualizada, sem duplicar, e as que já estão em rota não são
+                alteradas. PDF de ordem de coleta muda de empresa para empresa: mande um exemplo e
+                dizemos se o sistema já lê o seu.
               </p>
             </details>
             <details>
@@ -1076,20 +1045,18 @@
             <details>
               <summary>Dá para acompanhar os veículos em tempo real?<svg class="ico"><use href="#i-mais" /></svg></summary>
               <p>
-                Sim. Pelo celular do motorista, já incluso: com a permissão dele, a página da rota envia
-                a localização enquanto está aberta, e o painel mostra o veículo no mapa com o horário da
-                última posição. Para frotas sem rastreamento, oferecemos o pacote sistema + rastreador 4G,
-                fornecido e instalado por nós, para acompanhar mesmo com o celular desligado; valor e
-                condições são combinados na demonstração. <a href="#rastreamento">Ver o rastreamento</a>.
+                Sim, durante a rota e pelo celular do motorista. Com a permissão dele, a página da rota
+                envia a localização enquanto está aberta, e o painel mostra o veículo no mapa com o
+                horário da última posição. Quando a rota termina, desliga.
+                <a href="#acompanhamento">Ver como funciona</a>.
               </p>
             </details>
             <details>
-              <summary>Minha frota não tem rastreador. Vocês instalam?<svg class="ico"><use href="#i-mais" /></svg></summary>
+              <summary>Preciso colocar algum equipamento no caminhão?<svg class="ico"><use href="#i-mais" /></svg></summary>
               <p>
-                Sim. No pacote sistema + rastreamento, fornecemos um rastreador 4G homologado pela Anatel
-                para cada veículo, com o chip de dados, e cuidamos da instalação. O valor depende da
-                quantidade de veículos e é passado na demonstração. A posição do rastreador no mapa do
-                ROTAV3 está em implantação; a data da instalação é combinada com você.
+                Não. O ROTAV3 é só o sistema: abre no navegador do escritório e no celular do motorista.
+                Se a sua frota já tem equipamento próprio, ele continua funcionando como hoje, separado
+                do ROTAV3.
               </p>
             </details>
             <details>
@@ -1103,41 +1070,32 @@
             <details>
               <summary>Preciso trocar o sistema que já uso?<svg class="ico"><use href="#i-mais" /></svg></summary>
               <p>
-                Não. O ROTAV3 trabalha junto com o seu TMS: CT-e, MDF-e e faturamento continuam nele.
-                As notas entram por XML, planilha, PDF ou pela opção 081 do SSW, e as baixas do
-                motorista voltam numa planilha com os códigos de ocorrência do SSW. A troca é por
-                arquivo; integração automática não existe hoje e é avaliada caso a caso.
-              </p>
-            </details>
-            <details>
-              <summary>O sistema pode ter a identidade visual da minha empresa?<svg class="ico"><use href="#i-mais" /></svg></summary>
-              <p>
-                Sim. Cores e logo são ajustados na implantação, e partes do fluxo podem ser adaptadas aos
-                processos da sua empresa. O escopo é combinado depois de conhecermos a operação.
+                Não. O ROTAV3 trabalha junto com o seu TMS: <span class="nq">CT-e</span>, <span class="nq">MDF-e</span> e faturamento continuam nele.
+                As notas entram por XML, PDF do DANFE ou pela planilha que o seu TMS exporta, e as
+                baixas do motorista saem numa planilha com o código de ocorrência que a sua empresa
+                usa. Usa SSW? Exporte as entregas pendentes em CSV: na primeira importação, conferimos
+                as colunas com você. A troca é por arquivo, sem integração automática.
               </p>
             </details>
             <details>
               <summary>Quanto custa?<svg class="ico"><use href="#i-mais" /></svg></summary>
               <p>
-                A partir de R$ 197 por mês. O valor exato depende de quantos veículos rodam na operação
-                e você recebe logo na primeira conversa. Não há cobrança por entrega nem fidelidade. No
-                pacote com rastreador 4G, o valor do equipamento é combinado na demonstração.
-                <a href="#precos">Ver o que vem nos planos</a>.
+                R$ 34,90 por veículo por mês. Com 3 veículos, R$ 104,70 por mês; com 5, R$ 174,50 por
+                mês; com 10, R$ 349,00 por mês. Não há taxa de adesão, cobrança por entrega nem
+                fidelidade. <a href="#precos">Ver o que está incluído</a>.
               </p>
             </details>
             <details>
               <summary>Dá para testar antes de pagar?<svg class="ico"><use href="#i-mais" /></svg></summary>
               <p>
-                Sim. O jeito mais rápido é mandar as notas de um dia da sua operação: montamos as rotas
-                e mostramos numa chamada de 20 minutos, sem custo. Para as três primeiras
-                transportadoras há o piloto de 30 dias de Cliente Fundador: se o resultado combinado
-                não vier, você não paga. Também liberamos um acesso de demonstração por 7 dias.
-                <a href="#como-comecar">Ver como funciona</a>.
+                Sim. Comece mandando as notas de um dia: montamos as rotas e mostramos numa chamada de
+                20 minutos, sem custo. Se fizer sentido, há 3 vagas para testar por 15 dias na sua
+                operação, sem pagar nada. <a href="#teste">Ver as condições do teste</a>.
               </p>
             </details>
             <details>
               <summary>Tem fidelidade?<svg class="ico"><use href="#i-mais" /></svg></summary>
-              <p>Não. O plano é mensal, sem multa, e o cancelamento pode ser feito a qualquer momento.</p>
+              <p>Não. A cobrança é mensal, sem multa, e o cancelamento pode ser feito a qualquer momento.</p>
             </details>
             <details>
               <summary>Como ficam os dados da minha operação?<svg class="ico"><use href="#i-mais" /></svg></summary>
@@ -1152,9 +1110,9 @@
             <details>
               <summary>Quem está por trás do ROTAV3?<svg class="ico"><use href="#i-mais" /></svg></summary>
               <p>
-                Uma empresa pequena de Guarulhos-SP, CNPJ 68.080.201/0001-80. O sistema é feito por
-                quem veio da operação de logística e armazém. Você fala direto com quem desenvolve:
-                a implantação, o treinamento e o suporte são feitos por nós.
+                O Henrique, de Guarulhos/SP, com cerca de 6 anos de armazém e logística. A ROTAV3 é uma
+                empresa pequena, CNPJ 68.080.201/0001-80, e você fala direto com quem desenvolve o
+                sistema. <a href="#quem-faz">Conhecer a história</a>.
               </p>
             </details>
           </div>
@@ -1167,21 +1125,21 @@
           <div class="contato__texto">
             <h2 id="contato-titulo">Veja as suas rotas no ROTAV3.</h2>
             <p class="cab__texto">
-              Preencha e a conversa abre no WhatsApp com a mensagem pronta, direto com a equipe que
-              desenvolve o sistema. Se preferir entrar sozinho, peça o acesso de demonstração.
+              Preencha e a conversa abre no WhatsApp com a mensagem pronta, direto com quem desenvolve
+              o sistema. Se preferir entrar sozinho, peça o acesso de demonstração.
             </p>
             <a class="btn btn--linha btn--g" href="https://wa.me/5511918506103" data-abrir="acesso"><svg class="ico"><use href="#i-olho" /></svg>Pedir acesso de demonstração</a>
             <p class="contato__email">Prefere e-mail? Escreva para <a href="mailto:rotav3systemy@gmail.com">rotav3systemy@gmail.com</a>.</p>
           </div>
           <form class="form form--cartao" data-form="agendar" novalidate>
-            <h3>Agendar demonstração</h3>
+            <h3>Ver com as notas da minha empresa</h3>
             <div class="form__campos">
               <label class="campo"><span>Nome</span><input name="nome" autocomplete="name" required minlength="2" maxlength="80" /><small class="campo__erro"></small></label>
               <label class="campo"><span>Empresa</span><input name="empresa" autocomplete="organization" required minlength="2" maxlength="100" /><small class="campo__erro"></small></label>
               <fieldset class="campo campo--todo">
                 <legend>Quantos veículos na operação?</legend>
                 <div class="escolha">
-                  <label><input type="radio" name="frota" value="1 a 5" /><span>1 a 5</span></label>
+                  <label><input type="radio" name="frota" value="até 5" /><span>Até 5</span></label>
                   <label><input type="radio" name="frota" value="6 a 15" /><span>6 a 15</span></label>
                   <label><input type="radio" name="frota" value="16 a 50" /><span>16 a 50</span></label>
                   <label><input type="radio" name="frota" value="mais de 50" /><span>Mais de 50</span></label>
@@ -1205,13 +1163,13 @@
       <div class="cont rodape__grade">
         <div>
           <img src="img/logo-rotav3.png" alt="ROTAV3 Systems" width="148" height="36" loading="lazy" />
-          <p>Roteirização de entregas e coletas para transportadoras.</p>
+          <p>Roteirização de entregas e coletas para transportadoras a partir de três veículos.</p>
         </div>
         <nav aria-label="Rodapé" class="rodape__links">
           <a href="#telas">Telas</a>
           <a href="#como-funciona">Como funciona</a>
           <a href="#criar-rota">Criar rota</a>
-          <a href="#rastreamento">Rastreamento</a>
+          <a href="#quem-faz">Quem faz</a>
           <a href="#precos">Preço</a>
           <a href="#perguntas">Perguntas</a>
           <a href="privacidade.html">Política de privacidade</a>
@@ -1220,7 +1178,7 @@
         <div class="rodape__contato">
           <a href="https://wa.me/5511918506103" data-whatsapp>WhatsApp <span data-whatsapp-rotulo>(11) 91850-6103</span></a>
           <a href="mailto:rotav3systemy@gmail.com">rotav3systemy@gmail.com</a>
-          <p>ROTAV3 Systems © <span data-ano>2026</span> · CNPJ 68.080.201/0001-80</p>
+          <p>ROTAV3 Systems © <span data-ano>2026</span> · <span class="nq">CNPJ 68.080.201/0001-80</span> · <span class="nq">Guarulhos/SP</span></p>
         </div>
       </div>
       <p class="cont rodape__creditos">
@@ -1234,7 +1192,7 @@
     <dialog class="modal" id="modal-acesso" aria-labelledby="acesso-titulo">
       <form class="form" data-form="acesso" novalidate>
         <button class="modal__fechar" type="button" data-fechar aria-label="Fechar"><svg class="ico ico--g"><use href="#i-fechar" /></svg></button>
-        <h2 id="acesso-titulo">Veja o sistema por dentro</h2>
+        <h2 id="acesso-titulo">Pedir acesso de demonstração</h2>
         <p class="modal__texto">
           Liberamos um acesso de demonstração pelo WhatsApp: você recebe o link, um e-mail e uma senha
           para entrar no ROTAV3 por 7 dias.
@@ -1259,7 +1217,7 @@
     <dialog class="modal" id="modal-agendar" aria-labelledby="agendar-titulo">
       <form class="form" data-form="agendar" novalidate>
         <button class="modal__fechar" type="button" data-fechar aria-label="Fechar"><svg class="ico ico--g"><use href="#i-fechar" /></svg></button>
-        <h2 id="agendar-titulo">Agendar demonstração</h2>
+        <h2 id="agendar-titulo" data-modal-titulo>Ver com as notas da minha empresa</h2>
         <p class="modal__texto" data-modal-texto>
           Três respostas e a conversa abre no WhatsApp com a mensagem pronta. Aí é só mandar as
           notas de um dia da sua operação para montarmos as rotas.
@@ -1270,7 +1228,7 @@
           <fieldset class="campo campo--todo">
             <legend>Quantos veículos na operação?</legend>
             <div class="escolha">
-              <label><input type="radio" name="frota" value="1 a 5" /><span>1 a 5</span></label>
+              <label><input type="radio" name="frota" value="até 5" /><span>Até 5</span></label>
               <label><input type="radio" name="frota" value="6 a 15" /><span>6 a 15</span></label>
               <label><input type="radio" name="frota" value="16 a 50" /><span>16 a 50</span></label>
               <label><input type="radio" name="frota" value="mais de 50" /><span>Mais de 50</span></label>
@@ -1293,6 +1251,6 @@
       <div class="zoom__rolagem"><img alt="" data-zoom-img /></div>
     </dialog>
 
-    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/main.js?v=9"></script>
   </body>
 </html>
